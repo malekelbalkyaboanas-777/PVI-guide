@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Read the indicator, guess the banana</title>
+<meta name="claude:search" content="Interactive science page for a red cabbage plant visual indicator in a banana box. Compare three calibrated states, watch a five-day animation, and play a guess game with three hidden-banana boxes and a pass mark. Glossy cartoon bananas in glass boxes with a PVI window. The deteriorated stage keeps a golden peel with black spots, flies, rising gas bubbles and smell lines. Each box shows its pH in large type with a pH scale bar, and the last box releases teal ethylene bubbles. pH values follow the standard red cabbage colour chart (purple about 5 to 6, pink about 3 to 4, red about 2). Calibration colours and pH can be edited and reset. A Scan tab reads the colour of a photographed indicator, matches it to the calibration colours and estimates the pH.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f3fa;--card:#fff;--tx:#231a33;--mu:#6b6480;--ac:#6b2fa0;--bd:#e2dcee;--ok:#1f7a4a;--no:#b3261e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14101c;--card:#1d1828;--tx:#efeaf8;--mu:#a79fbd;--ac:#b48cf0;--bd:#33294a;--ok:#5fd09a;--no:#ff8a80}}
+:root[data-theme="dark"]{--bg:#14101c;--card:#1d1828;--tx:#efeaf8;--mu:#a79fbd;--ac:#b48cf0;--bd:#33294a;--ok:#5fd09a;--no:#ff8a80}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:Arial,Helvetica,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px 24px;border-bottom:1px solid var(--bd)}
+h1{font:700 clamp(1.5rem,3.6vw,2.3rem)/1.1 Georgia,'Times New Roman',serif;margin:0}
+.tg{display:flex;background:var(--card);border:1px solid var(--bd);border-radius:99px;padding:4px}
+.tg button{border:0;background:none;color:var(--mu);font:600 .95rem Arial;padding:9px 20px;border-radius:99px;cursor:pointer}
+.tg button.on{background:var(--ac);color:#fff}
+main{max-width:1120px;margin:auto}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.col{padding:22px 16px 18px;text-align:center;border-inline-end:1px solid var(--bd);background:radial-gradient(70% 55% at 50% 40%,color-mix(in srgb,var(--gc) 16%,transparent),transparent)}
+.col:last-child{border:0}
+.pill{display:inline-block;color:#fff;border-radius:99px;padding:10px 24px;font:700 1.15rem Georgia,serif;box-shadow:0 8px 18px -8px rgba(0,0,0,.4)}
+.pill small{font:500 .9rem Arial;opacity:.92;margin-inline-start:6px}
+.bx{width:100%;max-width:410px;height:auto;margin-top:6px}
+.cap{font:700 1.55rem Georgia,serif;margin:2px 0}.cap i{font-style:normal;color:var(--gc)}
+.ds{color:var(--mu);font-size:.95rem;margin:2px 0}.dy{display:inline-block;margin-top:6px;font:700 .75rem Arial;letter-spacing:.08em;color:var(--mu);border:1px solid var(--bd);border-radius:99px;padding:2px 12px;background:var(--card)}
+.sec{padding:16px 24px}.cal{display:flex;gap:14px;flex-wrap:wrap;align-items:center;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 16px;margin:6px 24px}
+.cal label{font-size:.82rem;color:var(--mu);display:flex;align-items:center;gap:8px}.cal input{width:38px;height:28px;border:1px solid var(--bd);border-radius:6px;padding:0;background:none}
+.fn{color:var(--mu);font-size:.8rem;padding:14px 24px 26px;border-top:1px solid var(--bd);margin-top:14px;background:var(--card)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;padding:6px 24px;font-size:1rem}.legend span{display:flex;align-items:center;gap:8px}.legend b{width:20px;height:20px;border-radius:50%;display:inline-block}
+.day{display:grid;grid-template-columns:minmax(280px,1.3fr) minmax(220px,1fr);gap:18px;padding:18px 24px;align-items:start}
+@media(max-width:760px){.day{grid-template-columns:1fr}}
+.hd{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap}.hd b{font:700 2rem Georgia,serif}.hd span{color:var(--mu);font-weight:600}
+.ctl{display:flex;gap:14px;align-items:center;margin-top:8px}.ctl button{background:var(--ac);color:#fff;border:0;border-radius:99px;width:84px;padding:9px 0;font:700 .85rem Arial;cursor:pointer}
+.bar{position:relative;flex:1;height:14px;border-radius:99px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}.bar input{position:absolute;inset:-8px 0;width:100%;opacity:0;cursor:pointer;margin:0}
+.mk{position:absolute;top:-5px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#fff;border:3px solid var(--ac);box-shadow:0 2px 8px rgba(0,0,0,.3);pointer-events:none}
+.tk{display:flex;justify-content:space-between;color:var(--mu);font-size:.72rem;padding:6px 0 0 98px}
+.side{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px;text-align:center}.side svg{width:100%;max-width:240px;height:auto}.side h4{margin:6px 0 2px;font:700 .72rem Arial;letter-spacing:.12em;color:var(--mu);text-transform:uppercase}
+.ans{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 0}.ans button{border:2px solid var(--bd);background:var(--card);color:var(--tx);font:600 .92rem Arial;padding:9px 12px;border-radius:12px;cursor:pointer}
+.ans button.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,var(--card))}.ans button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}.ans button.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 16%,var(--card))}
+.vd{min-height:1.6em;font-weight:700}.vd.ok{color:var(--ok)}.vd.no{color:var(--no)}
+.act{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;padding:6px 24px 8px}
+.act button{background:var(--ac);color:#fff;border:0;border-radius:12px;padding:12px 26px;font:700 1.05rem Arial;cursor:pointer}.act button:disabled{opacity:.4;cursor:not-allowed}.act button.g{background:none;color:var(--ac);border:2px solid var(--ac)}
+#res{margin:6px 24px;border-radius:16px;padding:14px 18px;text-align:center;font:700 1.4rem Georgia,serif;display:none}
+#res.pass{display:block;background:color-mix(in srgb,var(--ok) 16%,var(--card));color:var(--ok);border:2px solid var(--ok)}#res.fail{display:block;background:color-mix(in srgb,var(--no) 12%,var(--card));color:var(--no);border:2px solid var(--no)}
+#res small{display:block;font:500 .85rem Arial;color:var(--mu);margin-top:2px}.tally{color:var(--mu);font-size:.9rem}
+.stt{font:700 .78rem Arial;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);margin:4px 0 8px}
+.stw{position:relative}.sr{display:flex;align-items:center;margin:5px 0}.sl{width:86px;font:700 .85rem Arial;color:var(--ac);flex:none}
+.sc2{flex:1;display:flex;gap:4px}.sc2 i{flex:1;height:40px;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.hrs{flex:1;display:flex;justify-content:space-around;font-size:.72rem;color:var(--mu)}.cp{text-align:center;font-size:.72rem;color:var(--mu);margin-top:2px}
+.mkr{position:absolute;top:30px;bottom:34px;width:3px;margin-left:-1px;background:var(--tx);border-radius:2px;opacity:.75;pointer-events:none}
+.fog{transition:opacity .6s}.bob{animation:bob 4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-3px)}}
+.bb,.eb{animation:up var(--d,4s) linear infinite;opacity:0}
+@keyframes up{0%{transform:translateY(0);opacity:0}15%{opacity:.95}100%{transform:translateY(-110px);opacity:0}}
+.fz{animation:fz var(--t,3s) ease-in-out infinite alternate}
+@keyframes fz{0%{transform:translate(0,0)}25%{transform:translate(var(--x1),var(--y1))}50%{transform:translate(var(--x2),var(--y2))}75%{transform:translate(var(--x3),var(--y3))}100%{transform:translate(var(--x4),var(--y4))}}
+.wg{animation:wg .12s linear infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes wg{to{transform:scaleY(.25)}}
+.sm path{animation:sm 2.6s ease-in infinite;opacity:0}
+@keyframes sm{0%{transform:translateY(0);opacity:0}30%{opacity:.8}100%{transform:translateY(-36px);opacity:0}}
+.fg .gas,.fg .fl,.fg .sm,.fg .et,.fg .phw{display:none}
+.pb{position:relative;height:12px;border-radius:99px;margin:12px auto 4px;max-width:300px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.pb i{position:absolute;top:-5px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:#fff;border:3px solid var(--gc);box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.pt{display:flex;justify-content:space-between;align-items:center;max-width:300px;margin:0 auto 4px;font-size:.78rem;color:var(--mu)}.pt b{font:700 1.1rem Georgia,serif}
+.cal input[type=number]{width:62px;padding:0 6px}
+.rsb{border:1px solid var(--bd);background:var(--card);color:var(--ac);font:600 .82rem Arial;padding:7px 14px;border-radius:99px;cursor:pointer}
+#cl{display:flex;gap:10px 22px;flex-wrap:wrap;align-items:center}
+@media (prefers-reduced-motion:reduce){.bob,.fz,.wg{animation:none}.bb,.eb{animation:none;opacity:.8}.sm path{animation:none;opacity:.5}.fog{transition:none}}
+.scn{display:grid;grid-template-columns:minmax(260px,1.4fr) minmax(240px,1fr);gap:18px;padding:18px 24px;align-items:start}@media(max-width:760px){.scn{grid-template-columns:1fr}}
+#cv{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--bd);background:var(--card);cursor:crosshair;touch-action:manipulation}
+.sbtn{display:inline-block;background:var(--ac);color:#fff;border-radius:12px;padding:11px 18px;font:700 .95rem Arial;cursor:pointer;margin:0 8px 10px 0;border:2px solid var(--ac)}.sbtn.g{background:none;color:var(--ac)}
+#srd{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;min-height:200px}#srd .sw{width:64px;height:64px;border-radius:50%;border:3px solid var(--bd);float:right;margin:0 0 8px 8px}#srd p{margin:6px 0}.mono{font:600 .85rem ui-monospace,Menlo,Consolas,monospace;color:var(--mu)}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gls" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3effa"/><stop offset="1" stop-color="#cfe2f3"/></linearGradient>
+<linearGradient id="shd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".4"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
+<linearGradient id="gl2" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".14"/></linearGradient>
+<linearGradient id="cbd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b47b"/><stop offset="1" stop-color="#b68c55"/></linearGradient>
+<linearGradient id="lq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient><clipPath id="bnc"><path d="M40 34C44 146 140 190 206 72C210 64 200 55 192 62C146 126 84 100 66 26Z"/></clipPath><clipPath id="bkb"><path d="M298 90V190Q298 202 312 202H348Q360 202 360 190V90Z"/></clipPath><clipPath id="bkc"><path d="M22 14V122Q22 136 36 136H84Q98 136 98 122V14Z"/></clipPath></defs></svg>
+<div class="top"><h1>Read the indicator, guess the banana</h1><div class="tg" id="tg"><button data-v="cmp" class="on">Compare</button><button data-v="day">5 Days</button><button data-v="gs">🤔 Guess</button><button data-v="scn">📷 Scan</button></div></div>
+<main>
+<section id="cmp"><div class="cols" id="cols"></div>
+<div class="sec"><div id="tl1"></div></div><div class="cal"><b style="font-size:.85rem">Calibration colours</b><span id="cl"></span><span style="color:var(--mu);font-size:.78rem">Replace with your measured colour for each state; every tab updates. Saved in this browser.</span><button class="rsb" id="rs" type="button">Reset to default colours</button></div></section>
+<section id="day" hidden><div class="day"><div><div class="hd"><b id="dn">Fresh</b><span id="dd">Day 0.0</span></div><div id="dbox"></div>
+<div class="ctl"><button id="pl">Pause</button><div class="bar" id="br"><input type="range" id="sl" min="0" max="5" step="0.01" value="0" aria-label="Day"><div class="mk" id="mk"></div></div></div>
+<div class="tk"><span>Day 0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div></div>
+<div><div class="side"><h4>Top view · lid window</h4><svg viewBox="0 0 220 140"><rect x="6" y="6" width="208" height="128" rx="10" fill="url(#cbd)"/><rect x="14" y="14" width="192" height="112" rx="6" fill="none" stroke="#a37d49" stroke-opacity=".5"/><rect class="cc" x="66" y="34" width="88" height="62" rx="9" stroke="#b7bcc6" stroke-width="6"/><rect x="66" y="34" width="88" height="62" rx="9" fill="url(#gl2)"/><text x="110" y="118" text-anchor="middle" font-size="9" fill="#5b4524" letter-spacing="1">ACRYLIC WINDOW</text></svg>
+<h4>Same extract in a beaker</h4><svg viewBox="0 0 120 150"><g clip-path="url(#bkc)"><rect class="cc" x="20" y="52" width="80" height="86"/><rect x="20" y="52" width="80" height="86" fill="url(#gl2)"/></g><path d="M22 8V122Q22 136 36 136H84Q98 136 98 122V8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".8"/><path d="M14 8H106" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".8"/></svg>
+<div class="ds" style="color:var(--mu);font-size:.85rem" id="dt"></div></div></div></div><div class="sec"><div id="tl2"></div></div></section>
+<section id="gs" hidden><div class="sec" style="text-align:center;padding-bottom:0"><div style="font:700 1.25rem Georgia,serif">The bananas are hidden. Read each indicator and name the state.</div><div class="tally" id="ty"></div></div>
+<div class="cols" id="gc"></div><div class="legend" id="lg"></div><div id="res"></div>
+<div class="act"><button id="ck" disabled>Check answers</button><button class="g" id="nw">New round</button></div></section>
+<section id="scn" hidden><div class="scn"><div><div style="font:700 1.25rem Georgia,serif;margin-bottom:10px">Scan a real indicator</div>
+<label class="sbtn">📷 Take photo<input type="file" accept="image/*" capture="environment" id="sf" hidden></label><label class="sbtn g">🖼 Choose photo<input type="file" accept="image/*" id="sg" hidden></label><button class="sbtn g" id="sd" type="button">🎲 Demo image</button>
+<canvas id="cv" width="720" height="360" aria-label="Photo of the indicator. Tap the indicator to read its colour."></canvas>
+<div class="ds" style="margin-top:8px">Tip: same light for every photo, no flash, and keep a grey card in the frame. The photo stays on your device.</div></div>
+<div id="srd"></div></div></section>
+</main>
+<div class="fn">Illustration. Indicator colours follow the literature and the banana states follow the standard ripeness scale. The final colour zones will come from our measured data. The indicator responds to pH and does not certify food safety. Bubbles are illustrative: CO₂ white, ethylene (C₂H₄) teal. The MQ-7 sensor does not measure ethylene. pH values follow the standard red cabbage colour chart (purple about 5 to 6, pink about 3 to 4, red about 2); published charts differ by 1 to 2 pH units, so they stay approximate until we measure our own extract.</div>
+<script>
+const $=id=>document.getElementById(id),rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),hx=r=>'#'+r.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');
+const mix=(a,b,t)=>{const x=rgb(a),y=rgb(b);return hx(x.map((v,i)=>v+(y[i]-v)*t))};
+function hsl(h){const[r,g,b]=rgb(h).map(v=>v/255),M=Math.max(r,g,b),m=Math.min(r,g,b),l=(M+m)/2,d=M-m;return[hue(h),d?d/(1-Math.abs(2*l-1)):0,l]}
+function h2(H,S,L){const c=(1-Math.abs(2*L-1))*S,x=c*(1-Math.abs((H/60)%2-1)),m=L-c/2,q=H<60?[c,x,0]:H<120?[x,c,0]:H<180?[0,c,x]:H<240?[0,x,c]:H<300?[x,0,c]:[c,0,x];return hx(q.map(v=>(v+m)*255))}
+function hmix(a,b,f){const A=hsl(a),B=hsl(b),dh=((B[0]-A[0]+540)%360)-180;return h2((A[0]+dh*f+360)%360,A[1]+(B[1]-A[1])*f,A[2]+(B[2]-A[2])*f+.07*Math.sin(Math.PI*f))}
+function hue(h){const[r,g,b]=rgb(h).map(v=>v/255),M=Math.max(r,g,b),m=Math.min(r,g,b),d=M-m;if(!d)return 0;let H=M==r?((g-b)/d)%6:M==g?(b-r)/d+2:(r-g)/d+4;return(H*60+360)%360}
+const ST=[{n:'Fresh',s:'Acceptable',cn:'Purple',d:'DAY 1–2',c:'#7b3fb3',pe:'#f6d130',sp:.02,dk:0,gas:0,bk:0,fly:0,ph:5.5,eth:0,t:'Bright yellow, firm, no brown spots.'},
+{n:'Intermediate',s:'Eat soon',cn:'Pink',d:'DAY 3',c:'#d1368a',pe:'#dca41f',sp:.5,dk:.06,gas:.5,bk:.35,fly:0,ph:3.5,eth:0,t:'Freckled and softer, still edible.'},
+{n:'Deteriorated',s:'Spoiled',cn:'Red',d:'DAY 5',c:'#e3202f',pe:'#bf8a22',sp:1.15,dk:.1,gas:1,bk:1,fly:1,ph:2.0,eth:1,t:'Golden peel covered in black spots, soft and overripe. Discard.'}];
+const DEF=ST.map(x=>({c:x.c,ph:x.ph}));
+try{const s=JSON.parse(localStorage.getItem('pvf3'));if(s)s.forEach((c,i)=>ST[i].c=c)}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('pvp3'));if(s)s.forEach((c,i)=>{if(isFinite(c))ST[i].ph=+c})}catch(e){}
+const BP='M40 34C44 146 140 190 206 72C210 64 200 55 192 62C146 126 84 100 66 26Z';
+const SP=(()=>{let q=7;const r=()=>(q=q*16807%2147483647)/2147483647,o=[],M=[[53,30],[60,118],[138,160],[199,66]];
+for(let i=0;i<46;i++){const u=.07+r()*.86,m=1-u,x=m*m*m*M[0][0]+3*m*m*u*M[1][0]+3*m*u*u*M[2][0]+u*u*u*M[3][0],y=m*m*m*M[0][1]+3*m*m*u*M[1][1]+3*m*u*u*M[2][1]+u*u*u*M[3][1],off=(r()-.5)*24;o.push([+(x+off*.5).toFixed(1),+(y+off*.8).toFixed(1),+(1.6+r()*2.8).toFixed(1),+(.06+r()*.9).toFixed(2)])}return o})();
+const BUB=[...Array(18)].map((_,i)=>[28+(i*47%150),196-(i*13%34),+(2+(i%4)*.6).toFixed(1),+(3.2+(i*7%30)/10).toFixed(1),+(-i*.55).toFixed(2),+(i/18).toFixed(2)]);
+const FLY=[...Array(9)].map((_,i)=>({x:46+(i*29%110),y:72+(i*37%90),t:+(1.3+(i%4)*.45).toFixed(2),d:+(-i*.37).toFixed(2),p:[1,2,3,4,5,6,7,8].map(n=>Math.round(Math.sin(i*12.9+n*78.2)*30)+'px')}));
+function box(fog){return`<svg class="bx${fog?' fg':''}" viewBox="0 0 390 250" role="img" aria-label="Glass banana box with PVI window and indicator cup"><ellipse cx="140" cy="236" rx="128" ry="11" fill="#000" opacity=".18"/>
+<rect x="10" y="20" width="260" height="196" rx="18" fill="url(#gls)" stroke="#9cbad6" stroke-width="3.5"/><rect x="14" y="24" width="252" height="26" rx="12" fill="#fff" opacity=".4"/><rect x="14" y="196" width="252" height="16" rx="8" fill="#9cbad6" opacity=".4"/>
+<path d="M30 40L50 180" stroke="#fff" stroke-opacity=".35" stroke-width="10"/>
+<g class="gas" fill="#fff" stroke="#c9a2c4" stroke-opacity=".6">${BUB.map(b=>`<circle class="bb" data-g="${b[5]}" cx="${b[0]}" cy="${b[1]}" r="${b[2]}" style="--d:${b[3]}s;animation-delay:${b[4]}s"/>`).join('')}</g>
+<g transform="translate(-22,45) scale(1.1)"><g class="bob"><path d="M41 38L65 28L60 -1L45 5Z" fill="#6f6a3a" stroke="#3f3a1c" stroke-width="2" stroke-linejoin="round"/><ellipse cx="52.5" cy="2" rx="8" ry="3.2" fill="#2e2a12" transform="rotate(-18 52.5 2)"/><path class="pk" d="${BP}" stroke="#7a5a12" stroke-width="3" stroke-linejoin="round"/><path class="dk" d="${BP}" fill="#2a1a08" opacity="0"/><path d="${BP}" fill="url(#shd)"/>
+<g clip-path="url(#bnc)"><path d="M54 36C58 130 136 166 196 70" fill="none" stroke="#000" stroke-opacity=".16" stroke-width="2.4"/><path d="M62 32C68 112 128 140 190 66" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="2"/><path d="M47 46C50 138 132 180 200 78" fill="none" stroke="#000" stroke-opacity=".14" stroke-width="2"/><path d="M76 36C82 94 122 114 178 74" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="6" stroke-linecap="round"/><path d="M84 40C90 80 112 96 140 90" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+<g class="spt">${SP.map(q=>`<g data-th="${q[3]}" data-r="${q[2]}" opacity="0"><circle cx="${q[0]}" cy="${q[1]}" r="${q[2]*1.9}" fill="#b9821f" fill-opacity=".28"/><circle cx="${q[0]}" cy="${q[1]}" r="${q[2]}" fill="#3d2410"/></g>`).join('')}</g></g>
+<ellipse cx="204" cy="66" rx="8" ry="9" fill="#3a2a10" transform="rotate(-25 204 66)"/><ellipse cx="205" cy="65" rx="3.6" ry="4.2" fill="#140c04"/></g></g>
+<g class="sm" fill="none" stroke="#7a9a2a" stroke-width="2.6" stroke-linecap="round" opacity="0"><path d="M70 150c-7-8 7-14 0-22" style="animation-delay:0s"/><path d="M112 140c-7-8 7-14 0-22" style="animation-delay:.9s"/><path d="M150 150c-7-8 7-14 0-22" style="animation-delay:1.7s"/></g>
+<g class="fl" opacity="0">${FLY.map(f=>`<g transform="translate(${f.x},${f.y})"><g class="fz" style="--t:${f.t}s;animation-delay:${f.d}s;--x1:${f.p[0]};--y1:${f.p[1]};--x2:${f.p[2]};--y2:${f.p[3]};--x3:${f.p[4]};--y3:${f.p[5]};--x4:${f.p[6]};--y4:${f.p[7]}"><g transform="rotate(-25)"><ellipse class="wg" cx="-2" cy="-3" rx="1.6" ry="3.4" fill="#fff" opacity=".75"/></g><g transform="rotate(25)"><ellipse class="wg" cx="2" cy="-3" rx="1.6" ry="3.4" fill="#fff" opacity=".75"/></g><ellipse rx="3.2" ry="2.2" fill="#111"/></g></g>`).join('')}</g>
+${fog?`<g class="fog"><rect x="14" y="26" width="252" height="186" rx="14" fill="#e8e4f2" opacity="1"/><text x="110" y="140" text-anchor="middle" font-size="46" font-weight="700" fill="#8b83a3" font-family="Georgia">?</text><text x="110" y="166" text-anchor="middle" font-size="12" fill="#8b83a3" letter-spacing="1.5">HIDDEN</text></g>`:''}
+<rect x="186" y="34" width="80" height="60" rx="11" fill="#c5c9d2" stroke="#8a909c" stroke-width="3"/><rect class="pad" x="193" y="41" width="66" height="46" rx="7" stroke="#0003"/><rect x="193" y="41" width="66" height="46" rx="7" fill="url(#gl2)"/><rect x="198" y="45" width="56" height="10" rx="5" fill="#fff" opacity=".4"/>
+<text x="226" y="106" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5d5675">PVI window</text>
+<path d="M296 100C284 100 276 90 270 80" fill="none" stroke="#8b83a3" stroke-width="2" stroke-dasharray="4 4"/><path d="M270 80l1 9M270 80l9 1" stroke="#8b83a3" stroke-width="2.2" stroke-linecap="round"/>
+<g clip-path="url(#bkb)"><rect class="liq" x="296" y="118" width="68" height="90"/><rect x="296" y="118" width="68" height="90" fill="url(#lq)"/><ellipse cx="329" cy="118" rx="31" ry="3.5" fill="#fff" opacity=".35"/></g>
+<path d="M298 86V190Q298 202 312 202H348Q360 202 360 190V86" fill="none" stroke="#5d5675" stroke-width="3" stroke-linecap="round"/><path d="M291 86H367" stroke="#5d5675" stroke-width="3" stroke-linecap="round"/><path d="M298 110h10M298 136h7M298 162h10" stroke="#5d5675" stroke-width="1.5" opacity=".55"/>
+<text x="329" y="226" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5d5675">PVI cup</text>
+<g class="phw"><text x="329" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="#8b83a3" letter-spacing="3">pH ≈</text><text class="phv" x="329" y="68" text-anchor="middle" font-size="36" font-weight="700" font-family="Georgia,serif" fill="#7b3fb3">–</text></g>
+<g class="et" opacity="0">${[...Array(14)].map((_,i)=>`<g><circle class="eb" cx="${34+(i*43%140)}" cy="${198-(i*11%16)}" r="${(4+(i%4)*1.2).toFixed(1)}" fill="#18d6b8" fill-opacity=".6" stroke="#07806e" stroke-width="1.8" style="--d:${(3+(i*5%26)/10).toFixed(1)}s;animation-delay:${(-i*.43).toFixed(2)}s"/></g>`).join('')}<text x="140" y="244" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0a9c86">● C₂H₄ ethylene</text></g></svg>`}
+function paint(el,v){el.querySelectorAll('.pk').forEach(e=>e.setAttribute('fill',v.pe));el.querySelectorAll('.dk').forEach(e=>e.setAttribute('opacity',v.dk));
+el.querySelectorAll('.pad,.liq').forEach(e=>e.setAttribute('fill',v.c));el.querySelectorAll('.gas').forEach(e=>e.setAttribute('opacity',v.gas*.85));
+el.querySelectorAll('.spt>g').forEach(g=>{const k=Math.max(0,Math.min(1,(v.sp-(+g.dataset.th))*4)),r=+g.dataset.r*(.5+1.1*k)*(1+.5*v.sp),c=g.children;g.setAttribute('opacity',k);c[0].setAttribute('r',r*1.9);c[1].setAttribute('r',r);c[1].setAttribute('fill',mix('#5a3815','#0b0704',v.bk))});
+el.querySelectorAll('.fl,.sm').forEach(e=>e.setAttribute('opacity',v.fly));el.querySelectorAll('.et').forEach(e=>e.setAttribute('opacity',Math.min(1,v.eth*1.1)));el.querySelectorAll('.phv').forEach(t=>{t.textContent=v.ph.toFixed(1);t.setAttribute('fill',v.c)});el.querySelectorAll('.bb').forEach(c=>c.style.display=(+c.dataset.g)<=v.gas?'':'none')}
+const pill=s=>`<span class="pill" style="background:${s.c}">${s.n} <small>${s.s}</small></span>`;
+const pos=p=>Math.max(0,Math.min(100,(6.5-p)/5*100));
+function phbar(s){const g=ST.map(x=>[pos(x.ph),x.c]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]+' '+x[0].toFixed(0)+'%').join(',');return`<div class="pb" style="background:linear-gradient(90deg,${g})"><i style="left:${pos(s.ph)}%"></i></div><div class="pt"><span>pH 6.5</span><b style="color:${s.c}">pH ≈ ${s.ph.toFixed(1)}</b><span>pH 1.5</span></div>`}
+function cmp(k){$('cols').innerHTML=ST.map((s,i)=>`<div class="col" style="--gc:${s.c}">${pill(s)}<div id="cb${i}">${box(0)}</div><div class="cap"><i>${s.cn}</i> · ${s.n}</div>${phbar(s)}<div class="ds">${s.t}</div><span class="dy">${s.d}</span><div class="ds" style="font-size:.78rem">RGB ${rgb(s.c).join(', ')} · Hue ${hue(s.c).toFixed(0)}°</div></div>`).join('');
+ST.forEach((s,i)=>paint($('cb'+i),s));
+if(!k)$('cl').innerHTML=ST.map((s,i)=>`<label>${s.n} <input type="color" value="${s.c}" data-i="${i}"> <input type="number" step="0.1" min="0" max="14" value="${s.ph}" data-p="${i}" aria-label="${s.n} pH"> pH</label>`).join('');
+$('lg').innerHTML=ST.map(s=>`<span><b style="background:${s.c}"></b>${s.cn} = ${s.n}</span>`).join('');strips($('tl1'));strips($('tl2'));if(typeof drawDay=='function')mk()}
+$('cl').addEventListener('input',e=>{const d=e.target.dataset;if(d.p!=null){const v=parseFloat(e.target.value);if(!isFinite(v))return;ST[d.p].ph=v;try{localStorage.setItem('pvp3',JSON.stringify(ST.map(s=>s.ph)))}catch(x){}cmp(1)}else{ST[d.i].c=e.target.value;try{localStorage.setItem('pvf3',JSON.stringify(ST.map(s=>s.c)))}catch(x){}cmp()}drawDay();gs()});
+function strips(el){const H=[...Array(11)].map((_,i)=>i*12),V=H.map(h=>at(h/24)),SPK='radial-gradient(circle at 22% 30%,rgba(10,6,2,.9) 0 2px,transparent 2.6px),radial-gradient(circle at 70% 62%,rgba(10,6,2,.9) 0 2.4px,transparent 3px),radial-gradient(circle at 45% 82%,rgba(10,6,2,.8) 0 1.8px,transparent 2.4px)',row=(l,c,d)=>`<div class="sr"><span class="sl">${l}</span><div class="sc2">${c.map((x,i)=>`<i style="background:${x}${d&&d[i]?';background-image:'+SPK:''}" title="${H[i]} h · ${x}"></i>`).join('')}</div></div>`;
+el.innerHTML=`<div class="stw"><div class="stt">Colour change over 120 h · control package</div>${row('Banana peel',V.map(v=>mix(v.pe,'#1c1108',Math.min(.6,v.dk+v.bk*Math.max(0,v.sp-.3)*.55))),V.map(v=>v.sp>.6))}${row('PVI',V.map(v=>v.c))}<div class="sr"><span class="sl"></span><div class="hrs">${H.map(h=>`<span>${h}</span>`).join('')}</div></div><div class="cp">Storage time (h)</div><div class="mkr"></div></div>`}
+function mk(){const f=((p/5*10)+.5)/11;document.querySelectorAll('.mkr').forEach(m=>m.style.left=`calc(86px + (100% - 86px) * ${f})`)}
+// 5-day
+const KD=[1,3,5];function at(d){if(d<=1)return{...ST[0],i:0};for(let i=0;i<2;i++)if(d<=KD[i+1]){const a=ST[i],b=ST[i+1],f=(d-KD[i])/(KD[i+1]-KD[i]);return{pe:mix(a.pe,b.pe,f),c:hmix(a.c,b.c,f),sp:a.sp+(b.sp-a.sp)*f,dk:a.dk+(b.dk-a.dk)*f,gas:a.gas+(b.gas-a.gas)*f,bk:a.bk+(b.bk-a.bk)*f,fly:a.fly+(b.fly-a.fly)*f,ph:a.ph+(b.ph-a.ph)*f,eth:a.eth+(b.eth-a.eth)*f,i:d<2.5?0:d<4?1:2}}return{...ST[2],i:2}}
+$('dbox').innerHTML=box(0);let p=0,play=!matchMedia('(prefers-reduced-motion:reduce)').matches,last=0,hold=0;
+function drawDay(){const v=at(p);paint($('dbox'),v);document.querySelectorAll('.cc').forEach(e=>e.setAttribute('fill',v.c));const s=ST[v.i];$('dn').textContent=s.n+' · '+s.s;$('dn').style.color=v.c;$('dd').textContent='Day '+p.toFixed(1)+' · pH ≈ '+v.ph.toFixed(1);$('dt').textContent=s.t;
+$('mk').style.left=p*20+'%';$('mk').style.background=v.c;$('sl').value=p;$('br').style.background='linear-gradient(90deg,'+[...Array(21)].map((_,i)=>at(i/4).c+' '+(i*5)+'%').join(',')+')';mk()}
+function tick(ts){if(!play)return;if(!last)last=ts;const dt=(ts-last)/1000;last=ts;if(hold>0){hold-=dt;if(hold<=0)p=0}else{p+=dt/2.4;if(p>=5){p=5;hold=1.8}}drawDay();requestAnimationFrame(tick)}
+$('pl').onclick=()=>{play=!play;$('pl').textContent=play?'Pause':'Play';last=0;if(play){if(p>=5)p=0;requestAnimationFrame(tick)}};
+$('sl').oninput=e=>{p=+e.target.value;play=false;$('pl').textContent='Play';drawDay()};
+$('rs').onclick=()=>{try{localStorage.removeItem('pvf3');localStorage.removeItem('pvp3');localStorage.removeItem('pvf');localStorage.removeItem('pvp')}catch(e){}ST.forEach((x,i)=>{x.c=DEF[i].c;x.ph=DEF[i].ph});cmp();drawDay();gs()};
+// judge test
+let rd=[],an=[],done=false,R=0,P=0;
+function newRound(){do{rd=[0,1,2].map(()=>Math.floor(Math.random()*3))}while(rd.every(x=>x==rd[0]));an=[null,null,null];done=false;gs()}
+function gs(){$('gc').innerHTML=rd.map((k,i)=>`<div class="col" style="--gc:${done?ST[k].c:'#8b83a3'}"><div style="font:700 .8rem Arial;letter-spacing:.14em;color:var(--mu)">BOX ${'ABC'[i]}</div><div id="gb${i}">${box(1)}</div>
+<div class="ans">${ST.map((s,j)=>`<button data-b="${i}" data-a="${j}" class="${an[i]===j?(done?(j==k?'ok':'no'):'on'):(done&&j==k?'ok':'')}" ${done?'disabled':''}>${s.n}</button>`).join('')}</div>
+<div class="vd ${done?(an[i]===k?'ok':'no'):''}">${done?(an[i]===k?'✓ Correct · '+ST[k].cn+' = '+ST[k].n:'✗ It was '+ST[k].n+' ('+ST[k].cn+')'):' '}</div></div>`).join('');
+rd.forEach((k,i)=>{const e=$('gb'+i);paint(e,ST[k]);if(done){e.querySelector('.fog').style.opacity=0;e.querySelector('svg').classList.remove('fg')}});
+$('ck').disabled=done||an.includes(null);$('ty').textContent=R?`Rounds passed: ${P} of ${R}`:'Pass mark: all 3 boxes read correctly without opening them.'}
+$('gc').addEventListener('click',e=>{const a=e.target.dataset;if(done||a.b==null)return;an[a.b]=+a.a;gs()});
+$('ck').onclick=()=>{done=true;R++;const n=an.filter((a,i)=>a===rd[i]).length,ok=n==3;if(ok)P++;gs();const r=$('res');r.className=ok?'pass':'fail';r.innerHTML=ok?`PASS · 3 of 3 correct<small>The indicator alone identified every banana state.</small>`:`${n} of 3 correct · Try again<small>Pass mark is 3 of 3.</small>`;$('ty').textContent=`Rounds passed: ${P} of ${R}`};
+$('nw').onclick=()=>{$('res').className='';newRound()};
+// scan
+const cv=$('cv'),cx=cv.getContext('2d',{willReadFrequently:true});let im=null,pt=null;
+const lab=h=>{const c=rgb(h).map(v=>{v/=255;return v>.04045?Math.pow((v+.055)/1.055,2.4):v/12.92}),X=(c[0]*.4124+c[1]*.3576+c[2]*.1805)/.95047,Y=c[0]*.2126+c[1]*.7152+c[2]*.0722,Z=(c[0]*.0193+c[1]*.1192+c[2]*.9505)/1.08883,f=t=>t>.008856?Math.cbrt(t):7.787*t+16/116;return[116*f(Y)-16,500*(f(X)-f(Y)),200*(f(Y)-f(Z))]};
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+function draw(){if(!im)return;cx.clearRect(0,0,cv.width,cv.height);im(cx);if(pt){cx.lineWidth=4;cx.strokeStyle='#fff';cx.beginPath();cx.arc(pt[0],pt[1],16,0,7);cx.stroke();cx.lineWidth=1.8;cx.strokeStyle='#231a33';cx.beginPath();cx.arc(pt[0],pt[1],18.5,0,7);cx.stroke()}}
+function show(h){const o=$('srd');if(!h){o.innerHTML='<p><b>Tap the indicator</b> in the photo to read its colour.</p><p class="ds">The match uses the colours and pH in the Calibration box on the Compare tab. Replace them with your measured values for real results.</p>';return}
+const L=lab(h),d=ST.map(s=>dist(L,lab(s.c))),k=d.indexOf(Math.min(...d));let b=null;
+for(let i=0;i<2;i++){const A=lab(ST[i].c),B=lab(ST[i+1].c),AB=B.map((v,j)=>v-A[j]),t=Math.max(0,Math.min(1,L.reduce((q,v,j)=>q+(v-A[j])*AB[j],0)/AB.reduce((q,v)=>q+v*v,0))),Q=A.map((v,j)=>v+AB[j]*t),e=dist(L,Q);if(!b||e<b.e)b={e,ph:ST[i].ph+(ST[i+1].ph-ST[i].ph)*t}}
+const q=d[k]<12?'Close match':d[k]<25?'Approximate match':'Outside the calibration range. Retake the photo.',ok=b.e<25;
+o.innerHTML=`<div class="sw" style="background:${h}"></div><div class="mono">${h.toUpperCase()} · RGB ${rgb(h).join(', ')}</div><div class="mono">L* ${L[0].toFixed(1)} · a* ${L[1].toFixed(1)} · b* ${L[2].toFixed(1)} · Hue ${hue(h).toFixed(0)}°</div>
+<p style="margin-top:12px">${pill(ST[k])}</p><p class="vd" style="font-size:1.4rem;font-family:Georgia,serif">${ok?'Estimated pH ≈ '+b.ph.toFixed(1):'pH not estimated'}</p><p><b>${q}</b> (ΔE ${d[k].toFixed(1)})</p>
+<p class="ds">${d[k]<25?'This colour is consistent with '+(/^[aeiou]/i.test(ST[k].n)?'an ':'a ')+'<b>'+ST[k].n.toLowerCase()+'</b> banana.':''} It is an estimate from our calibration colours, not a food-safety test.</p>`}
+cv.addEventListener('click',e=>{if(!im)return;const r=cv.getBoundingClientRect(),x=Math.round((e.clientX-r.left)*cv.width/r.width),y=Math.round((e.clientY-r.top)*cv.height/r.height),w=Math.min(11,cv.width-Math.max(0,x-5)),hh=Math.min(11,cv.height-Math.max(0,y-5)),a=cx.getImageData(Math.max(0,x-5),Math.max(0,y-5),w,hh).data;let R=0,G=0,B=0,n=a.length/4;for(let i=0;i<a.length;i+=4){R+=a[i];G+=a[i+1];B+=a[i+2]}
+pt=[x,y];draw();show(hx([R/n,G/n,B/n]))});
+function demo(){cv.width=720;cv.height=360;const o=[0,1,2].sort(()=>Math.random()-.5);im=c=>{c.fillStyle='#dcd7e6';c.fillRect(0,0,720,360);o.forEach((j,i)=>{const s=ST[j],x=140+i*220,g=c.createRadialGradient(x-10,160,8,x,170,96);g.addColorStop(0,mix(s.c,'#ffffff',.05));g.addColorStop(.7,s.c);g.addColorStop(1,mix(s.c,'#000000',.14));c.fillStyle=g;c.beginPath();c.arc(x,170,88,0,7);c.fill();c.fillStyle='#5d5675';c.font='700 22px Arial';c.textAlign='center';c.fillText('Sample '+(i+1),x,300)})};pt=null;draw();show(null)}
+function load(f){if(!f)return;const i=new Image();i.onload=()=>{const k=Math.min(1,900/Math.max(i.width,i.height));cv.width=Math.round(i.width*k);cv.height=Math.round(i.height*k);im=c=>c.drawImage(i,0,0,cv.width,cv.height);pt=null;draw();show(null)};i.src=URL.createObjectURL(f)}
+$('sd').onclick=demo;$('sf').onchange=e=>load(e.target.files[0]);$('sg').onchange=e=>load(e.target.files[0]);demo();
+// tabs
+$('tg').onclick=e=>{const v=e.target.dataset.v;if(!v)return;document.querySelectorAll('.tg button').forEach(b=>b.classList.toggle('on',b==e.target));['cmp','day','gs','scn'].forEach(k=>$(k).hidden=k!=v);
+if(v=='day'&&play){last=0;requestAnimationFrame(tick)}};
+cmp();drawDay();newRound();$('pl').textContent=play?'Pause':'Play';if(play)requestAnimationFrame(tick);
+</script></body></html>
